@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Search Mosques
+{% endblock %}
+
+{% block main %}
+
+<div class="row justify-content-center mb-4">
+
+    <div class="col-lg-8">
+
+        <h2 class="mb-4 text-center">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search Mosques
+        </h2>
+
+        <form action="/search" method="post">
+
+            <div class="input-group">
+
+                <input
+                    class="form-control"
+                    type="text"
+                    name="query"
+                    placeholder="Search by mosque name or city..."
+                    autocomplete="off"
+                    autofocus
+                    required>
+
+                <button class="btn btn-success" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% if mosques %}
+
+<div class="row">
+
+    {% for mosque in mosques %}
+
+    <div class="col-md-6 col-lg-4 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ mosque.name }}
+                </h4>
+
+                <p class="card-text">
+
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ mosque.city }}
+
+                    <br>
+
+                    <i class="fa-solid fa-road"></i>
+                    {{ mosque.address }}
+
+                </p>
+
+            </div>
+
+
+            <div class="card-footer bg-white border-0">
+                    <a href="/mosque/{{ mosque.id }}" class="btn btn-outline-primary">
+                        <i class="fa-solid fa-mosque"></i>
+                        View Mosque
+                    </a>
+
+                 {% if mosque.is_following %}
+
+                <button class="btn btn-secondary w-100" disabled>
+                    <i class="fa-solid fa-check"></i>
+                    Already Following
+                </button>
+
+                {% else %}
+
+                <form action="/follow/{{ mosque.id }}" method="post">
+
+                    <button class="btn btn-success w-100" type="submit">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Follow Mosque
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% elif request.method == "POST" %}
+
+<div class="card">
+
+    <div class="card-body text-center">
+
+        <i class="fa-solid fa-circle-exclamation fa-3x text-secondary mb-3"></i>
+
+        <h5>No mosques found</h5>
+
+        <p class="text-muted mb-0">
+            Try a different mosque name or city.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

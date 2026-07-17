@@ -1,0 +1,153 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ mosque.name }}
+{% endblock %}
+
+{% block main %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <h2 class="mb-1">
+            <i class="fa-solid fa-mosque"></i>
+            {{ mosque.name }}
+        </h2>
+
+        <p class="text-muted">
+            <i class="fa-solid fa-location-dot"></i>
+            {{ mosque.city }} &nbsp;|&nbsp;
+            <i class="fa-solid fa-road"></i>
+            {{ mosque.address }}
+        </p>
+        {% if mosque.admin_name %}
+            <p class="text-success mb-3">
+                <i class="fa-solid fa-user-shield"></i>
+                <strong>Managed by:</strong> {{ mosque.admin_name }}
+            </p>
+            {% else %}
+            <p class="text-muted mb-3">
+                <i class="fa-regular fa-circle"></i>
+                <strong>Managed by:</strong> Not claimed yet
+            </p>
+        {% endif %}
+
+        <hr>
+
+        {% if times %}
+
+        <h4 class="mb-3">Today's Prayer Times</h4>
+
+        <div class="row text-center mb-4">
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Fajr</small>
+                    <strong>{{ times.fajr }}</strong>
+                </div>
+            </div>
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Sunrise</small>
+                    <strong>{{ times.sunrise }}</strong>
+                </div>
+            </div>
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Dhuhr</small>
+                    <strong>{{ times.dhuhr }}</strong>
+                </div>
+            </div>
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Asr</small>
+                    <strong>{{ times.asr }}</strong>
+                </div>
+            </div>
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Maghrib</small>
+                    <strong>{{ times.maghrib }}</strong>
+                </div>
+            </div>
+
+            <div class="col-4 col-md-2 mb-3">
+                <div class="card p-2">
+                    <small class="text-muted">Isha</small>
+                    <strong>{{ times.isha }}</strong>
+                </div>
+            </div>
+
+        </div>
+
+        {% if times.source == "override" %}
+            <p class="text-success">
+                <i class="fa-solid fa-check"></i>
+                Times updated by mosque administration
+            </p>
+        {% endif %}
+
+        {% else %}
+
+        <div class="alert alert-warning">
+            Prayer times are not available right now. Please check back later.
+        </div>
+
+        {% endif %}
+
+        <hr>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            {% if is_following %}
+
+                <form action="/unfollow/{{ mosque.id }}" method="post">
+            <button class="btn btn-danger" type="submit">
+                <i class="fa-solid fa-user-minus"></i>
+                Unfollow Mosque
+            </button>
+                </form>
+
+
+            {% else %}
+
+                <form action="/follow/{{ mosque.id }}" method="post">
+                    <button class="btn btn-success" type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        Follow Mosque
+                    </button>
+                </form>
+
+
+
+            {% endif %}
+
+
+            {% if is_admin_of_this %}
+
+                <a href="/mosque/{{ mosque.id }}/manage" class="btn btn-primary">
+                    <i class="fa-solid fa-gear"></i>
+                    Manage Mosque
+                </a>
+
+            {% elif not mosque.admin_id %}
+
+                <a href="/mosque/{{ mosque.id }}/claim" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-crown"></i>
+                    Claim This Mosque
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

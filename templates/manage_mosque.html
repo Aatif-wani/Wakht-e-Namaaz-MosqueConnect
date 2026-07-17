@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Manage {{ mosque.name }}
+{% endblock %}
+
+{% block main %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <h2 class="mb-4">
+            <i class="fa-solid fa-gear"></i>
+            Manage {{ mosque.name }}
+        </h2>
+
+        <div class="card p-4">
+
+            <h5 class="mb-3">Override Today's Prayer Times</h5>
+
+            <form action="/mosque/{{ mosque.id }}/manage" method="post">
+
+                <div class="row">
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Fajr</label>
+                        <input class="form-control" type="text" name="fajr"
+                               value="{{ times.fajr if times else '' }}" required>
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Sunrise</label>
+                        <input class="form-control" type="text" name="sunrise"
+                               value="{{ times.sunrise if times else '' }}" required>
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Dhuhr</label>
+                        <input class="form-control" type="text" name="dhuhr"
+                               value="{{ times.dhuhr if times else '' }}" required>
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Asr</label>
+                        <input class="form-control" type="text" name="asr"
+                               value="{{ times.asr if times else '' }}" required>
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Maghrib</label>
+                        <input class="form-control" type="text" name="maghrib"
+                               value="{{ times.maghrib if times else '' }}" required>
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Isha</label>
+                        <input class="form-control" type="text" name="isha"
+                               value="{{ times.isha if times else '' }}" required>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    <i class="fa-solid fa-check"></i>
+                    Save Overrides
+                </button>
+
+            </form>
+
+        </div>
+
+        <a href="/mosque/{{ mosque.id }}" class="btn btn-link mt-3">
+            ← Back to mosque page
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

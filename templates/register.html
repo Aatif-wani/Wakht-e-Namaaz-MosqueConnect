@@ -1,0 +1,124 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-5">
+
+        <div class="card p-4">
+
+            <div class="text-center mb-4">
+
+                <i class="fa-solid fa-user-plus fa-4x text-success mb-3"></i>
+
+                <h2>Create an Account</h2>
+
+                <p class="text-muted">
+                    Join your local mosque community.
+                </p>
+
+            </div>
+
+            <form action="/register" method="post">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        <i class="fa-solid fa-user"></i>
+                        Username
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="off"
+                        autofocus
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="off"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        <i class="fa-solid fa-lock"></i>
+                        Password
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="fa-solid fa-lock"></i>
+                        Confirm Password
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="password"
+                        name="confirmation"
+                        placeholder="Confirm your password"
+                        required>
+
+                </div>
+
+                <button class="btn btn-success w-100" type="submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Register
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p class="text-center mb-0">
+
+                Already have an account?
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

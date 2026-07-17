@@ -1,0 +1,173 @@
+/* -------------------------
+   Global Styles
+-------------------------- */
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f2f7f3;
+     color: #1f2937;
+}
+
+/* -------------------------
+   Navbar
+-------------------------- */
+
+.navbar{
+    background:#14532D !important;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.nav-link {
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #ffd54f !important;
+}
+
+/* -------------------------
+   Cards
+-------------------------- */
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 28px rgba(0,0,0,.15);
+}
+
+/* -------------------------
+   Buttons
+-------------------------- */
+
+.btn-success{
+    background:#14532D;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#166534;
+}
+
+.btn-success:hover {
+    background: #115e59;
+}
+
+.btn-primary{
+    background:#14532D;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#166534;
+}
+
+.btn-primary:hover {
+    background: #115e59;
+}
+
+/* -------------------------
+   Forms
+-------------------------- */
+
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    border-color:#14532D;
+    box-shadow:0 0 10px rgba(20,83,45,.25);
+ }
+
+/* -------------------------
+   Prayer Countdown
+-------------------------- */
+
+#countdown {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0F766E;
+}
+
+/* -------------------------
+   Prayer Time Table
+-------------------------- */
+
+table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background:#14532D;
+     color: white;
+}
+
+td {
+    vertical-align: middle;
+}
+
+/* -------------------------
+   Announcement Cards
+-------------------------- */
+
+.announcement {
+    border-left:5px solid #14532D;
+     padding: 15px;
+    margin-bottom: 15px;
+    background: white;
+    border-radius: 10px;
+}
+
+/* -------------------------
+   Footer
+-------------------------- */
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    color: gray;
+}
+
+/* -------------------------
+   Error Page
+-------------------------- */
+
+.error-icon {
+    font-size: 6rem;
+    color: crimson;
+}
+
+/* -------------------------
+   Responsive
+-------------------------- */
+
+@media (max-width:768px){
+
+    .navbar-brand{
+        font-size:1.2rem;
+    }
+
+    h1,h2{
+        text-align:center;
+    }
+
+}

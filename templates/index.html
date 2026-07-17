@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+
+<h2 class="mb-4">
+    🕌 Your Followed Mosques
+</h2>
+
+<div class="row">
+
+    {% for follower in followed %}
+
+    <div class="col-md-6 col-lg-4 mb-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ follower.name }}
+                </h4>
+
+                <p class="card-text">
+
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ follower.city }}
+
+                    <br>
+
+                    <i class="fa-solid fa-road"></i>
+                    {{ follower.address }}
+
+                </p>
+
+                {% if follower.next_prayer_time %}
+
+                <p class="text-success mb-0">
+                    <strong>Next:</strong>
+                    {{ follower.next_prayer_name }}
+                    at {{ follower.next_prayer_time }}
+                </p>
+
+                {% else %}
+
+                <p class="text-muted mb-0">
+                    Prayer times unavailable
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="card-footer bg-white border-0">
+
+                <a href="/mosque/{{ follower.id }}"
+                   class="btn btn-success w-100">
+                    View Mosque
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% if not followed %}
+
+<div class="card">
+    <div class="card-body text-center">
+
+        <i class="fa-solid fa-mosque fa-3x text-secondary mb-3"></i>
+
+        <h5>You haven't followed any mosques yet</h5>
+
+        <a href="/search" class="btn btn-success mt-2">
+            Search Mosques
+        </a>
+
+    </div>
+</div>
+
+{% endif %}
+
+{% if admins %}
+
+<hr class="my-5">
+
+<h2 class="mb-4">
+    🛠 Your Managed Mosques
+</h2>
+
+<div class="row">
+
+    {% for admin in admins %}
+
+    <div class="col-md-6 col-lg-4 mb-4">
+
+        <div class="card h-100 border-success shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ admin.name }}
+                </h4>
+
+                <p class="card-text">
+
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ admin.city }}
+
+                    <br>
+
+                    <i class="fa-solid fa-road"></i>
+                    {{ admin.address }}
+
+                </p>
+
+            </div>
+
+            <div class="card-footer bg-white border-0">
+
+                <a href="/mosque/{{ admin.id }}"
+                   class="btn btn-primary w-100">
+                    Manage Mosque
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

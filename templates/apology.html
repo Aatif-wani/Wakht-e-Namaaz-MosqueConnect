@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Error
+{% endblock %}
+
+{% block main %}
+
+<div class="text-center mt-5">
+
+    <img src="{{ url_for('static', filename='images/error.svg') }}"
+         class="img-fluid mb-4"
+         style="max-width:350px;"
+         alt="Error">
+
+    <h2>{{ top }}</h2>
+
+    <p class="lead">{{ bottom }}</p>
+
+    <a href="/" class="btn btn-success mt-3">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}
