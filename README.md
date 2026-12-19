@@ -1,6 +1,6 @@
 # MosqueConnect
 
-#### Video Demo: <https://youtu.be/srVAiQLQXQ4>
+#### Video Demo: [https://youtu.be/srVAiQLQXQ4](https://youtu.be/srVAiQLQXQ4)
 
 ## Description
 
@@ -14,16 +14,50 @@ The application is built using Flask, SQLite, Bootstrap, JavaScript, HTML, CSS, 
 
 ---
 
+## Screenshots
+
+### Sign up & log in
+
+Secure registration and login with hashed passwords and server-side sessions.
+
+![Login and registration pages](screenshots/combined-auth.png)
+
+### Dashboard
+
+Followed mosques with their next upcoming prayer, plus the mosques the user manages.
+
+![User dashboard](screenshots/combined-dashboard.png)
+
+### Search, mosque pages & adding mosques
+
+Find mosques by name or city, view today's prayer times, and add a mosque that isn't listed yet.
+
+![Search, mosque page and add mosque](screenshots/combined-explore.png)
+
+### Mosque admin tools
+
+Claim an unclaimed mosque, override prayer times for special days, and publish announcements to followers.
+
+![Claim mosque, override prayer times and announcements](screenshots/combined-admin.png)
+
+> Screenshots use sample prayer times for demonstration.
+
+---
+
 ## How to Run
 
 1. Install dependencies:
+
 ```
 pip install -r requirements.txt
 ```
+
 2. Run the Flask application:
+
 ```
 flask run
 ```
+
 3. Open the URL shown in the terminal (typically `http://127.0.0.1:5000`) in a browser.
 
 The database (`database.db`) is already populated with a set of mosques from Srinagar and Ganderbal. New users can register, search for these mosques, follow them, and — if a mosque has no administrator yet — claim it to manage its prayer times and announcements.
@@ -87,7 +121,9 @@ Prayer times are retrieved using the Aladhan Prayer Times API, based on the mosq
 Whenever a mosque page is opened, MosqueConnect checks whether today's prayer times have already been fetched and stored. If not, it requests them from the API and saves them locally, avoiding repeated calls to the API for the same day.
 
 If a mosque administrator has manually overridden today's prayer times, those locally stored values take priority over the original API results, and are clearly marked in the database using a `source` column (`"api"` vs `"override"`).
-Aladhan Prayer Times API (https://aladhan.com/prayer-times-api)
+
+Aladhan Prayer Times API: [https://aladhan.com/prayer-times-api](https://aladhan.com/prayer-times-api)
+
 ---
 
 ## Next Prayer Calculation
@@ -242,6 +278,9 @@ README.md
 /static
     styles.css
     script.js
+
+/screenshots
+    combined-*.png
 ```
 
 ---
