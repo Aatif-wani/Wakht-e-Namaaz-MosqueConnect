@@ -1,4 +1,5 @@
-# MosqueConnect
+# وقتِ نماز | Waqt-e-Namaz
+### 🕌 Your Mosque's Prayer Times, Announcements & Community, All in One Place
 
 #### Video Demo: [https://youtu.be/srVAiQLQXQ4](https://youtu.be/srVAiQLQXQ4)
 
