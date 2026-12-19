@@ -5,7 +5,7 @@
 
 ## Description
 
-MosqueConnect is a web application developed as my final project for Harvard University's CS50x: Introduction to Computer Science.
+MosqueConnect/وقتِ نماز is a web application developed as my final project for Harvard University's CS50x: Introduction to Computer Science.
 
 The purpose of this project is to help Muslims easily access prayer times for their local mosques while allowing mosque administrators to manage and publish accurate prayer schedules and announcements.
 
